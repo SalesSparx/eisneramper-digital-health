@@ -1,0 +1,1468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<title>EisnerAmper | Safe &amp; Rapid AI Adoption for Health Systems</title>
+<meta name="description" content="EisnerAmper helps health systems adopt AI safely and rapidly, with governance built from 20+ years of patient-safety practice. See where your AI is governed, where it is exposed, and where to move first.">
+<link rel="canonical" href="https://digitalhealth.eisneramper.com/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="EisnerAmper | Safe &amp; Rapid AI Adoption for Health Systems">
+<meta property="og:description" content="Adopt AI safely and rapidly, with governance built from 20+ years of patient-safety practice.">
+<meta property="og:url" content="https://digitalhealth.eisneramper.com/">
+<meta property="og:image" content="https://digitalhealth.eisneramper.com/favicon-256.png">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="EisnerAmper | Safe &amp; Rapid AI Adoption for Health Systems">
+<meta name="twitter:description" content="Adopt AI safely and rapidly, with governance built from 20+ years of patient-safety practice.">
+<meta name="twitter:image" content="https://digitalhealth.eisneramper.com/favicon-256.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
+<link rel="apple-touch-icon" sizes="256x256" href="/favicon-256.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;1,9..144,300;1,9..144,400&display=swap" rel="stylesheet">
+<style>
+/* ============================================
+   RESET & VARIABLES
+   ============================================ */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+section,footer,nav,header{display:block;width:100%;float:none;clear:both}
+
+:root {
+  --midnight:     #0A1628;
+  --midnight-2:   #0F1D32;
+  --midnight-3:   #152540;
+  --navy:         #1B2D4A;
+  --teal:         #00D4AA;
+  --teal-dim:     #00B894;
+  --teal-glow:    rgba(0,212,170,.15);
+  --teal-border:  rgba(0,212,170,.25);
+  --cyan:         #00E5FF;
+  --white:        #FFFFFF;
+  --off-white:    #F4F6F8;
+  --light-gray:   #E8ECF0;
+  --text:         #1A1F2E;
+  --text-2:       #3A4256;
+  --text-3:       #6B7280;
+  --muted:        #9CA3AF;
+  --dark-text:    rgba(255,255,255,.85);
+  --dark-muted:   rgba(255,255,255,.5);
+  --dark-faint:   rgba(255,255,255,.1);
+  --sans:         'Inter', system-ui, -apple-system, sans-serif;
+  --serif:        'Fraunces', Georgia, serif;
+  --max-w:        1180px;
+  --section-pad:  100px;
+  --r-sm: 6px; --r-md: 10px; --r-lg: 16px; --r-xl: 24px;
+}
+
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--sans);
+  color: var(--text);
+  background: var(--white);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  line-height: 1.65;
+  font-size: 16px;
+}
+
+.wrap { max-width: var(--max-w); margin: 0 auto; padding: 0 40px; }
+
+/* ============================================
+   COMMON ELEMENTS
+   ============================================ */
+.eyebrow {
+  display: inline-flex; align-items: center; gap: 10px;
+  font-size: 12px; font-weight: 700; letter-spacing: .18em;
+  text-transform: uppercase; color: var(--teal); margin-bottom: 18px;
+}
+.eyebrow::before { content:''; width: 24px; height: 2px; background: var(--teal); flex-shrink: 0; }
+.eyebrow--light { color: var(--teal); }
+.eyebrow--light::before { background: var(--teal); }
+
+.section-hed {
+  font-family: var(--serif);
+  font-size: clamp(32px, 4vw, 50px);
+  font-weight: 400; line-height: 1.12; letter-spacing: -.02em;
+  margin-bottom: 20px;
+}
+.section-hed em { font-style: italic; color: var(--teal); }
+.section-hed--light { color: var(--white); }
+.section-hed--light em { color: var(--teal); }
+
+.section-sub {
+  font-size: 18px; font-weight: 400; color: var(--text-2);
+  line-height: 1.7; max-width: 620px;
+}
+.section-sub--light { color: var(--dark-muted); }
+
+.btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-family: var(--sans); font-size: 15px; font-weight: 600;
+  padding: 14px 30px; border-radius: 100px;
+  cursor: pointer; text-decoration: none;
+  transition: all .2s ease; border: 2px solid transparent;
+}
+.btn--teal {
+  background: var(--teal); color: var(--midnight); border-color: var(--teal);
+}
+.btn--teal:hover {
+  background: var(--teal-dim); border-color: var(--teal-dim);
+  transform: translateY(-2px); box-shadow: 0 8px 30px rgba(0,212,170,.3);
+}
+.btn--outline {
+  background: transparent; color: var(--white);
+  border-color: rgba(255,255,255,.4);
+}
+.btn--outline:hover {
+  border-color: var(--white); background: rgba(255,255,255,.06);
+}
+.btn--outline-dark {
+  background: transparent; color: var(--teal); border-color: var(--teal-border);
+}
+.btn--outline-dark:hover {
+  background: var(--teal-glow); border-color: var(--teal);
+}
+.btn--sm { padding: 10px 22px; font-size: 13px; }
+.btn--arrow::after { content: '\2192'; font-size: 16px; }
+
+/* ============================================
+   NAV
+   ============================================ */
+.nav {
+  position: sticky; top: 0; z-index: 200;
+  background: rgba(10,22,40,.95); backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--dark-faint);
+}
+.nav__inner {
+  max-width: var(--max-w); margin: 0 auto; padding: 0 40px;
+  height: 72px; display: flex; align-items: center; justify-content: space-between;
+}
+.nav__logo {
+  display: flex; align-items: center; gap: 12px;
+  text-decoration: none; height: 40px;
+}
+.nav__logo img {
+  height: 44px; width: auto;
+  filter: brightness(0) invert(1);
+}
+.nav__links { display: flex; align-items: center; gap: 32px; list-style: none; }
+.nav__links a {
+  font-size: 14px; font-weight: 500; color: var(--dark-muted);
+  text-decoration: none; transition: color .15s;
+}
+.nav__links a:hover { color: var(--white); }
+.nav__cta {
+  font-family: var(--sans); font-size: 14px; font-weight: 600;
+  color: var(--midnight); background: var(--teal);
+  border: none; padding: 10px 24px; border-radius: 100px;
+  cursor: pointer; text-decoration: none; transition: all .18s;
+}
+.nav__cta:hover { background: var(--teal-dim); transform: translateY(-1px); }
+
+/* ============================================
+   HERO - dark midnight with gradient
+   ============================================ */
+.hero {
+  position: relative; overflow: hidden;
+  background: linear-gradient(170deg, rgba(10,22,40,.72) 0%, rgba(15,29,50,.76) 50%, rgba(21,37,64,.78) 100%),
+    url('https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?w=1920&q=80&fit=crop') center 40%/cover no-repeat;
+  background-attachment: fixed;
+  padding: 120px 0 110px;
+}
+.hero::before {
+  content: ''; position: absolute; top: -200px; right: -200px;
+  width: 700px; height: 700px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(0,212,170,.08) 0%, transparent 70%);
+  pointer-events: none;
+}
+.hero::after {
+  content: ''; position: absolute; bottom: -300px; left: -100px;
+  width: 600px; height: 600px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(0,229,255,.05) 0%, transparent 70%);
+  pointer-events: none;
+}
+.hero .wrap {
+  position: relative; z-index: 1;
+  display: flex; align-items: center; justify-content: space-between; gap: 48px;
+}
+.hero__left { flex: 1; min-width: 0; }
+.hero__right {
+  flex-shrink: 0; display: flex; flex-direction: column; gap: 24px;
+  padding: 32px; border-left: 1px solid var(--dark-faint);
+}
+.hero__eyebrow {
+  display: inline-flex; align-items: center; gap: 12px;
+  font-size: 12px; font-weight: 700; letter-spacing: .2em;
+  text-transform: uppercase; color: var(--teal); margin-bottom: 28px;
+}
+.hero__eyebrow::before { content: ''; width: 24px; height: 2px; background: var(--teal); }
+.hero__hed {
+  font-family: var(--serif); font-size: clamp(40px, 5vw, 64px);
+  font-weight: 400; line-height: 1.08; letter-spacing: -.03em;
+  color: var(--white); max-width: 780px; margin-bottom: 24px;
+}
+.hero__hed em { font-style: italic; color: var(--teal); }
+.hero__sub {
+  font-size: 19px; font-weight: 400; line-height: 1.7;
+  color: var(--dark-muted); max-width: 600px; margin-bottom: 20px;
+}
+.hero__tagline {
+  font-size: 14px; font-weight: 700; font-style: italic;
+  color: var(--teal); letter-spacing: .03em; margin-bottom: 34px;
+}
+.hero__ctas { display: flex; gap: 14px; flex-wrap: wrap; }
+.hero__proof-stat {
+  text-align: left; padding-bottom: 20px;
+  border-bottom: 1px solid var(--dark-faint);
+}
+.hero__right .hero__proof-stat:last-child { border-bottom: none; padding-bottom: 0; }
+.hero__proof-num { font-size: 36px; font-weight: 700; color: var(--teal); line-height: 1; }
+.hero__proof-label { font-size: 13px; color: var(--dark-muted); margin-top: 6px; line-height: 1.4; }
+/* 4th stat = the stakes/scale punch, set apart in amber */
+.hero__proof-stat--alert {
+  background: rgba(251,191,36,.08); border-left: 3px solid #FBBF24;
+  border-bottom: none; border-radius: 8px; padding: 15px 18px; margin-top: 2px;
+}
+.hero__proof-stat--alert .hero__proof-num { color: #FBBF24; font-size: 38px; }
+.hero__proof-stat--alert .hero__proof-label { color: var(--dark-text); }
+.hero__proof-alert-line { margin-top: 7px; font-size: 13px; font-weight: 700; color: #FBBF24; letter-spacing: .01em; }
+
+/* ============================================
+   WHO THIS IS FOR - centered icons strip
+   ============================================ */
+.who {
+  padding: 40px 0 36px; background: var(--white);
+  border-bottom: 1px solid var(--light-gray);
+}
+.who__label {
+  font-size: 11px; font-weight: 700; letter-spacing: .16em;
+  text-transform: uppercase; color: var(--muted);
+  text-align: center; margin-bottom: 24px;
+}
+.who__inner {
+  display: flex; align-items: flex-start; justify-content: center;
+  gap: 56px;
+}
+.who__item {
+  display: flex; flex-direction: column; align-items: center; gap: 10px;
+}
+.who__item-icon {
+  width: 44px; height: 44px;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--midnight);
+}
+.who__item-label {
+  font-size: 13px; font-weight: 600; color: var(--midnight);
+  text-align: center; line-height: 1.3;
+}
+.who__item-sub {
+  font-size: 10px; font-weight: 400; color: var(--muted);
+  text-align: center; line-height: 1.4; max-width: 150px;
+  letter-spacing: .02em;
+}
+
+/* ============================================
+   STATS STRIP - off-white
+   ============================================ */
+.stats {
+  padding: 64px 0; background: var(--off-white);
+  border-bottom: 1px solid var(--light-gray);
+}
+.stats__grid {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px;
+  text-align: center;
+}
+.stats__item {}
+.stats__num { font-size: 40px; font-weight: 800; color: var(--midnight); letter-spacing: -.02em; }
+.stats__num span { color: var(--teal); }
+.stats__label { font-size: 14px; color: var(--text-3); margin-top: 4px; line-height: 1.4; }
+
+/* ============================================
+   PROBLEM - dark
+   ============================================ */
+.problem {
+  padding: var(--section-pad) 0;
+  background: linear-gradient(170deg, rgba(10,22,40,.74) 0%, rgba(10,22,40,.78) 100%),
+    url('https://images.unsplash.com/photo-1666214280557-f1b5022eb634?w=1920&q=80&fit=crop') center/cover no-repeat;
+  background-attachment: fixed;
+  position: relative;
+}
+.problem::before {
+  content: ''; position: absolute; top: 0; right: 0;
+  width: 50%; height: 100%;
+  background: linear-gradient(135deg, transparent 40%, rgba(0,212,170,.03) 100%);
+  pointer-events: none;
+}
+.problem .wrap { position: relative; z-index: 1; }
+.problem__grid {
+  display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px;
+  align-items: start; margin-top: 36px;
+}
+.problem__card {
+  background: rgba(255,255,255,.04);
+  border: 1px solid var(--dark-faint);
+  border-radius: var(--r-lg); padding: 20px;
+}
+.problem__card-num {
+  font-size: 13px; font-weight: 700; color: var(--teal);
+  letter-spacing: .1em; text-transform: uppercase; margin-bottom: 10px;
+}
+.problem__card h3 {
+  font-family: var(--serif); font-size: 20px; font-weight: 400;
+  color: var(--white); margin-bottom: 10px; line-height: 1.3;
+}
+.problem__card p {
+  font-size: 15px; color: var(--dark-muted); line-height: 1.65;
+}
+
+/* ============================================
+   OLD WAY vs NEW WAY - white
+   ============================================ */
+.compare {
+  padding: var(--section-pad) 0;
+  background: var(--white);
+}
+.compare__table {
+  width: 100%; border-collapse: collapse; margin-top: 48px;
+  border-radius: var(--r-lg); overflow: hidden;
+  box-shadow: 0 4px 24px rgba(0,0,0,.06);
+}
+.compare__table th {
+  padding: 24px 28px; vertical-align: bottom;
+}
+/* Left anchor column = the dimension ("What's Most Important"), strong + dark */
+.compare__table th.dim-h {
+  background: var(--midnight); color: var(--teal); width: 26%; text-align: left; vertical-align: middle;
+  font-size: 13px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase;
+}
+.compare__table th.old-h {
+  background: var(--navy); width: 37%; text-align: left;
+}
+.compare__table th.new-h {
+  background: #0B4F49; width: 37%; text-align: left;
+}
+.compare__th-label {
+  display: block; font-size: 11px; font-weight: 700; letter-spacing: .14em;
+  text-transform: uppercase; color: var(--dark-muted); margin-bottom: 8px;
+}
+.compare__th-label--new { color: rgba(143,255,219,.6); }
+.compare__th-name {
+  display: block; font-family: var(--serif); font-size: 25px; font-weight: 400;
+  font-style: italic; line-height: 1.15; letter-spacing: -.01em; color: var(--white);
+}
+.compare__th-name--new { color: #8FFFDB; }
+.compare__table td {
+  padding: 15px 24px; font-size: 14px; line-height: 1.5;
+  border-bottom: 1px solid var(--light-gray); vertical-align: middle;
+  transition: background .2s, transform .15s;
+}
+.compare__table tbody tr {
+  transition: transform .18s ease, box-shadow .18s ease;
+  cursor: default;
+}
+.compare__table tbody tr:hover {
+  transform: scale(1.012);
+  box-shadow: 0 4px 24px rgba(0,0,0,.08);
+  position: relative; z-index: 2;
+}
+.compare__table tbody tr:hover td {
+  border-bottom-color: transparent;
+}
+.compare__table tbody tr:hover .old-c { background: #F6E6E6; }
+.compare__table tbody tr:hover .new-c { background: #DBF0E8; }
+.compare__table tr:last-child td { border-bottom: none; }
+/* strong dark "dimension" anchor column with teal icons */
+.compare__table .dim-c {
+  background: var(--midnight); color: var(--white); font-weight: 600; text-align: left;
+  font-size: 14.5px; border-bottom: 1px solid rgba(255,255,255,.08);
+}
+.compare__table .dim-icon {
+  color: var(--teal); margin-right: 11px; display: inline-flex; vertical-align: middle;
+}
+.compare__table .dim-icon svg { width: 19px; height: 19px; }
+/* old way = subtle warm tint, new way = subtle teal tint (clear contrast) */
+.compare__table .old-c {
+  background: #FBF2F2; color: #8A8A92; text-align: left;
+}
+.compare__table .old-c::before {
+  content: '\2717'; color: #DC2626; font-weight: 700; margin-right: 10px; font-size: 15px;
+}
+.compare__table .new-c {
+  background: #EAF7F3; color: #0A5C3E; text-align: left; font-weight: 500;
+}
+.compare__table .new-c::before {
+  content: '\2713'; color: #16A34A; font-weight: 700; margin-right: 10px; font-size: 15px;
+}
+
+/* ============================================
+   SERVICES - off-white
+   ============================================ */
+.services {
+  padding: var(--section-pad) 0;
+  background: var(--off-white);
+}
+.services__grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;
+  margin-top: 48px;
+}
+.services__card {
+  background: var(--white);
+  border: 1px solid var(--light-gray);
+  border-radius: var(--r-lg);
+  padding: 32px 28px;
+  display: flex; flex-direction: column;
+  transition: all .22s ease;
+}
+.services__card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 40px rgba(0,0,0,.08);
+  border-color: var(--teal-border);
+}
+.services__card-icon {
+  width: 48px; height: 48px; border-radius: var(--r-md);
+  background: var(--teal-glow); display: flex; align-items: center;
+  justify-content: center; margin-bottom: 20px; font-size: 22px;
+}
+.services__card h3 {
+  font-size: 18px; font-weight: 700; color: var(--midnight);
+  margin-bottom: 10px; line-height: 1.3;
+}
+.services__card p {
+  font-size: 14px; color: var(--text-3); line-height: 1.65;
+  flex-grow: 1;
+}
+.services__card-outcome {
+  font-size: 13px; font-weight: 600; color: var(--teal-dim);
+  margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--light-gray);
+  line-height: 1.5;
+}
+.services__card .btn {
+  margin-top: 16px; align-self: flex-start;
+}
+.services__card-full {
+  grid-column: 1 / -1;
+  background: linear-gradient(135deg, var(--midnight) 0%, var(--navy) 100%);
+  border: 1px solid var(--dark-faint);
+  color: var(--white);
+}
+.services__card-full h3 { color: var(--white); }
+.services__card-full p { color: var(--dark-muted); }
+.services__card-full:hover { border-color: var(--teal); }
+
+/* ============================================
+   THREE-STEP PLAN - dark with photo
+   ============================================ */
+.plan {
+  padding: var(--section-pad) 0;
+  background: linear-gradient(170deg, rgba(10,22,40,.78) 0%, rgba(15,29,50,.82) 100%),
+    url('https://images.unsplash.com/photo-1573167507387-6b4b98cb7c13?w=1920&q=80&fit=crop') center/cover no-repeat;
+  background-attachment: fixed;
+}
+.plan .wrap { position: relative; z-index: 1; }
+.plan__grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;
+  margin-top: 48px;
+}
+.plan__step {
+  background: rgba(255,255,255,.06);
+  border: 1px solid var(--dark-faint);
+  border-radius: var(--r-lg); padding: 36px 28px;
+  position: relative; transition: all .2s;
+}
+.plan__step:hover {
+  background: rgba(0,212,170,.06);
+  border-color: var(--teal-border);
+}
+.plan__num {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 40px; height: 40px; border-radius: 50%;
+  background: var(--teal); color: var(--midnight);
+  font-size: 18px; font-weight: 800; margin-bottom: 20px;
+}
+.plan__name {
+  font-family: var(--serif); font-size: 24px; font-weight: 400;
+  color: var(--white); margin-bottom: 12px; line-height: 1.2;
+}
+.plan__desc {
+  font-size: 15px; color: var(--dark-muted); line-height: 1.65; margin-bottom: 16px;
+}
+.plan__outcome {
+  font-size: 13px; font-weight: 600; color: var(--teal);
+  padding-top: 16px; border-top: 1px solid var(--dark-faint); line-height: 1.4;
+}
+.plan__connector {
+  display: none;
+}
+@media (min-width: 901px) {
+  .plan__connector {
+    display: block; position: absolute; top: 50px; right: -14px; z-index: 2;
+    color: var(--teal); font-size: 20px; font-weight: 700;
+  }
+}
+
+/* ============================================
+   FIVE PILLARS - dark
+   ============================================ */
+.pillars {
+  padding: var(--section-pad) 0;
+  background: linear-gradient(170deg, rgba(10,22,40,.74) 0%, rgba(15,29,50,.77) 100%),
+    url('https://images.unsplash.com/photo-1573497620053-ea5300f94f21?w=1920&q=80&fit=crop') center/cover no-repeat;
+  background-attachment: fixed;
+}
+.pillars__grid {
+  display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px;
+  margin-top: 48px;
+}
+.pillar {
+  background: rgba(255,255,255,.04);
+  border: 1px solid var(--dark-faint);
+  border-radius: var(--r-lg); padding: 28px 20px; text-align: center;
+  transition: all .2s;
+}
+.pillar:hover {
+  background: rgba(0,212,170,.06);
+  border-color: var(--teal-border);
+}
+.pillar__icon { margin-bottom: 14px; }
+.pillar__icon svg { width: 36px; height: 36px; stroke: var(--teal); fill: none; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.pillar__name {
+  font-size: 15px; font-weight: 700; color: var(--white);
+  margin-bottom: 8px; line-height: 1.3;
+}
+.pillar__desc {
+  font-size: 13px; color: var(--dark-muted); line-height: 1.5;
+}
+.pillars__phases {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;
+  margin-top: 32px;
+}
+.phase {
+  background: rgba(255,255,255,.03);
+  border: 1px solid var(--dark-faint);
+  border-radius: var(--r-md); padding: 20px; text-align: center;
+}
+.phase__name { font-size: 14px; font-weight: 700; color: var(--teal); margin-bottom: 4px; }
+.phase__sub { font-size: 12px; color: var(--dark-muted); text-transform: uppercase; letter-spacing: .1em; }
+
+/* ============================================
+   CASE STUDY - white
+   ============================================ */
+.case-study {
+  padding: var(--section-pad) 0;
+  background: var(--white);
+}
+.case-study__inner {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 64px;
+  align-items: center;
+}
+.case-study__quote {
+  font-family: var(--serif); font-size: 22px; font-weight: 300;
+  font-style: italic; line-height: 1.55; color: var(--text);
+  margin-bottom: 20px;
+}
+.case-study__attr {
+  font-size: 14px; font-weight: 600; color: var(--text-2);
+}
+.case-study__attr span { font-weight: 400; color: var(--text-3); }
+.case-study__stats { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.case-study__stat {
+  background: var(--off-white); border-radius: var(--r-lg); padding: 24px;
+}
+.case-study__stat-num {
+  font-size: 32px; font-weight: 800; color: var(--midnight); margin-bottom: 4px;
+}
+.case-study__stat-label { font-size: 13px; color: var(--text-3); line-height: 1.4; }
+
+/* ============================================
+   COST OF INACTION - dark gradient
+   ============================================ */
+.inaction {
+  padding: var(--section-pad) 0;
+  background: linear-gradient(170deg, rgba(15,29,50,.74) 0%, rgba(13,10,26,.78) 100%),
+    url('https://images.unsplash.com/photo-1582750433449-648ed127bb54?w=1920&q=80&fit=crop') center/cover no-repeat;
+  background-attachment: fixed;
+}
+.inaction__grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;
+  margin-top: 48px;
+}
+.inaction__card {
+  background: rgba(255,255,255,.03);
+  border: 1px solid rgba(255,255,255,.06);
+  border-radius: var(--r-lg); padding: 28px;
+  border-left: 3px solid #FF4D4D;
+}
+.inaction__card h3 {
+  font-size: 16px; font-weight: 700; color: #FF8A8A;
+  margin-bottom: 8px;
+}
+.inaction__card p {
+  font-size: 14px; color: var(--dark-muted); line-height: 1.6;
+}
+
+/* ============================================
+   FINAL CTA - teal gradient
+   ============================================ */
+.final-cta {
+  padding: var(--section-pad) 0;
+  background: linear-gradient(135deg, rgba(0,61,46,.74) 0%, rgba(0,90,68,.72) 50%, rgba(0,77,58,.76) 100%),
+    url('https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=1920&q=80&fit=crop') center/cover no-repeat;
+  background-attachment: fixed;
+  text-align: center;
+  position: relative;
+}
+.final-cta::before {
+  content: ''; position: absolute; top: -100px; left: 50%;
+  transform: translateX(-50%); width: 600px; height: 600px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(0,212,170,.12) 0%, transparent 70%);
+  pointer-events: none;
+}
+.final-cta .wrap { position: relative; z-index: 1; }
+.final-cta__hed {
+  font-family: var(--serif); font-size: clamp(32px, 4vw, 48px);
+  font-weight: 400; color: var(--white); margin-bottom: 18px; line-height: 1.15;
+}
+.final-cta__sub {
+  font-size: 18px; color: rgba(255,255,255,.6);
+  max-width: 560px; margin: 0 auto 20px; line-height: 1.7;
+}
+.final-cta__tagline {
+  font-size: 15px; font-weight: 700; font-style: italic;
+  color: var(--teal); letter-spacing: .03em; margin: 0 auto 32px;
+}
+.final-cta__btns { display: flex; gap: 14px; justify-content: center; }
+
+/* ============================================
+   PULL-QUOTE BREAKERS - light strips between dark sections
+   ============================================ */
+.pullquote {
+  padding: 72px 0;
+  background: var(--off-white);
+  text-align: center;
+}
+.pullquote__text {
+  font-family: var(--serif); font-size: clamp(22px, 2.8vw, 32px);
+  font-weight: 300; font-style: italic;
+  color: var(--text); line-height: 1.5;
+  max-width: 780px; margin: 0 auto 16px;
+}
+.pullquote__text em { font-style: normal; color: var(--teal-dim); font-weight: 400; }
+.pullquote__attr {
+  font-family: var(--sans); font-size: 14px; font-weight: 500;
+  color: var(--text-3); letter-spacing: .02em;
+}
+.authority {
+  padding: 56px 0;
+  background: var(--white);
+  text-align: center;
+}
+.authority__label {
+  font-size: 12px; font-weight: 600; letter-spacing: .12em;
+  text-transform: uppercase; color: var(--text-3); margin-bottom: 28px;
+}
+.authority__logos {
+  display: flex; justify-content: center; align-items: center;
+  gap: 48px; flex-wrap: wrap; max-width: 800px; margin: 0 auto;
+}
+.authority__logo {
+  font-family: var(--serif); font-size: 18px; font-weight: 400;
+  color: var(--text-2); white-space: nowrap;
+}
+
+/* ============================================
+   FOOTER
+   ============================================ */
+.footer {
+  padding: 48px 0; background: var(--midnight);
+  border-top: 1px solid var(--dark-faint);
+}
+.footer__inner {
+  display: flex; justify-content: space-between; align-items: center;
+}
+.footer__left { font-size: 13px; color: var(--dark-muted); }
+.footer__right { display: flex; gap: 24px; }
+.footer__right a {
+  font-size: 13px; color: var(--dark-muted);
+  text-decoration: none; transition: color .15s;
+}
+.footer__right a:hover { color: var(--teal); }
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+@media (max-width: 900px) {
+  :root { --section-pad: 72px; }
+  .wrap { padding: 0 24px; }
+  .hero { padding: 80px 0 72px; }
+  .problem__grid { grid-template-columns: 1fr; gap: 12px; }
+  .services__grid { grid-template-columns: 1fr; }
+  .plan__grid { grid-template-columns: 1fr; }
+  .pillars__grid { grid-template-columns: repeat(3, 1fr); }
+  .pillars__phases { grid-template-columns: 1fr; }
+  .case-study__inner { grid-template-columns: 1fr; gap: 40px; }
+  .inaction__grid { grid-template-columns: 1fr; }
+  .stats__grid { grid-template-columns: repeat(2, 1fr); }
+  .compare__table { font-size: 13px; }
+  .compare__table th, .compare__table td { padding: 12px 14px; }
+}
+@media (max-width: 600px) {
+  .hero__hed { font-size: 32px; }
+  .hero__ctas { flex-direction: column; }
+  .who__inner { flex-direction: column; }
+  .pillars__grid { grid-template-columns: 1fr 1fr; }
+  .nav__links { display: none; }
+  .hero .wrap { flex-direction: column; }
+  .hero__right {
+    flex-direction: row; flex-wrap: wrap; border-left: none; padding: 24px 0 0;
+    border-top: 1px solid var(--dark-faint); width: 100%;
+    justify-content: space-between; gap: 16px;
+  }
+  .hero__proof-stat { border-bottom: none !important; padding-bottom: 0 !important; }
+  .hero__proof-stat--alert {
+    flex-basis: 100%; width: 100%; margin-top: 6px;
+    padding: 14px 16px !important; box-sizing: border-box;
+  }
+}
+
+/* ============================================
+   CLIENT LOGO TICKER
+   ============================================ */
+.clients {
+  background: var(--midnight);
+  border-top: 1px solid var(--dark-faint);
+  border-bottom: 1px solid var(--dark-faint);
+  padding: 30px 0;
+  overflow: hidden;
+}
+.clients__trust {
+  text-align: center; color: var(--dark-muted); max-width: 920px; margin: 0 auto; padding: 0 24px;
+  font-size: 18px; font-weight: 500; letter-spacing: .01em;
+}
+.clients__trust strong { color: var(--white); font-weight: 700; }
+.clients__trust-num { color: var(--teal); font-weight: 700; }
+.clients__label {
+  text-align: center;
+  font-size: 11px; font-weight: 700; letter-spacing: .16em;
+  text-transform: uppercase; color: var(--dark-muted);
+  margin-bottom: 24px;
+}
+.clients__track-wrap {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, black 10%, black 90%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0%, black 10%, black 90%, transparent 100%);
+}
+.clients__track {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  width: max-content;
+  animation: ticker 32s linear infinite;
+}
+.clients__track:hover { animation-play-state: paused; }
+@keyframes ticker {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.clients__logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 52px;
+  border-right: 1px solid var(--dark-faint);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.clients__logo:last-child { border-right: none; }
+.clients__logo-name {
+  font-family: var(--sans);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: .04em;
+  color: var(--dark-muted);
+  opacity: .75;
+  transition: opacity .2s;
+}
+.clients__logo-sub {
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,.3);
+  display: block;
+  margin-top: 2px;
+}
+.clients__track:hover .clients__logo-name { opacity: .9; }
+/* WHY IT MATTERS - Safety & Reliability strip */
+.matters { background: #EEF8F5; border-top: 1px solid var(--light-gray); border-bottom: 1px solid var(--light-gray); padding: 96px 0; }
+.matters__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 44px; }
+.matters__col { background: var(--white); border: 1px solid var(--light-gray); border-left: 4px solid var(--teal); border-radius: 14px; padding: 34px 36px; }
+.matters__label { font-size: 11px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--teal); margin-bottom: 10px; }
+.matters__col h3 { font-family: var(--serif); font-size: 25px; font-weight: 400; color: var(--midnight); margin: 0 0 12px; }
+.matters__col p { font-size: 16px; line-height: 1.7; color: var(--text-2); margin: 0; }
+@media (max-width: 760px) { .matters__grid { grid-template-columns: 1fr; } .matters { padding: 64px 0; } }
+/* Consequences / case-law bullets inside Why Safety Matters */
+.matters__evidence { margin-top: 38px; }
+.matters__evidence-lead { font-family: var(--serif); font-size: 18px; font-weight: 600; color: var(--midnight); margin-bottom: 18px; }
+.matters__evidence-list { list-style: none; display: grid; gap: 14px; max-width: 940px; }
+.matters__evidence-list li { position: relative; padding-left: 26px; font-size: 15px; line-height: 1.6; color: var(--text); }
+.matters__evidence-list li::before { content: ''; position: absolute; left: 4px; top: 8px; width: 8px; height: 8px; background: var(--teal); border-radius: 2px; transform: rotate(45deg); }
+.matters__evidence-list strong { color: var(--midnight); }
+.matters__evidence-list .cite { color: var(--muted); font-size: 13px; }
+/* Joint Commission certification strip (dark band) */
+.jccert { background: var(--midnight); padding: 88px 0; }
+.jccert__map { display: grid; grid-template-columns: 1fr 1fr; gap: 0 48px; margin-top: 38px; max-width: 980px; }
+.jccert__item { display: flex; gap: 14px; padding: 15px 0; border-top: 1px solid var(--dark-faint); }
+.jccert__num { font-family: var(--serif); font-weight: 600; font-size: 15px; color: var(--teal); min-width: 24px; }
+.jccert__item h4 { font-size: 15px; font-weight: 600; color: var(--white); margin-bottom: 3px; }
+.jccert__item p { font-size: 13.5px; line-height: 1.5; color: var(--dark-muted); }
+.jccert__foot { margin-top: 30px; font-family: var(--serif); font-style: italic; font-size: 19px; line-height: 1.4; color: var(--teal); max-width: 900px; }
+.jccert__cta { margin-top: 34px; }
+@media (max-width: 760px) { .jccert__map { grid-template-columns: 1fr; } .jccert { padding: 60px 0; } }
+</style>
+</head>
+<body>
+
+<!-- ============================================
+     NAV
+     ============================================ -->
+<nav class="nav">
+  <div class="nav__inner">
+    <a class="nav__logo" href="#">
+      <img src="data:image/png;base64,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" alt="EisnerAmper" />
+    </a>
+    <ul class="nav__links">
+      <li><a href="#problem">The Reality</a></li>
+      <li><a href="#safety">Why Safety Matters</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#proof">Proof</a></li>
+    </ul>
+    <a class="nav__cta" href="REPLACE_WITH_SALESSPARX_BOOKING_URL" target="_blank" rel="noopener">Book a Consultation</a>
+  </div>
+</nav>
+
+<!-- ============================================
+     HERO
+     ============================================ -->
+<section class="hero">
+  <div class="wrap">
+    <div class="hero__left">
+      <div class="hero__eyebrow">Safe &amp; Rapid AI Adoption for Health System Executives</div>
+      <h1 class="hero__hed">
+        AI is running.<br><em>With or without you.</em>
+      </h1>
+      <p class="hero__sub">
+        Your AI decisions need a playbook that&rsquo;s already worked at peer health systems. We bring it ... board-ready and safe, applied to your next 90 days.
+      </p>
+      <p class="hero__tagline">Safe, rapid AI adoption ... one move at a time.</p>
+      <div class="hero__ctas">
+        <a class="btn btn--teal btn--arrow" href="REPLACE_WITH_SALESSPARX_BOOKING_URL" target="_blank" rel="noopener">Book a Consultation</a>
+        <a class="btn btn--outline" href="/ai-readiness-scorecard.html" target="_blank" rel="noopener">Get Your AI Maturity Score</a>
+      </div>
+    </div>
+    <div class="hero__right">
+      <div class="hero__proof-stat">
+        <div class="hero__proof-num">65%</div>
+        <div class="hero__proof-label">Of hospitals use predictive AI<br>models today</div>
+      </div>
+      <div class="hero__proof-stat">
+        <div class="hero__proof-num">46%</div>
+        <div class="hero__proof-label">Actually test their<br>AI models for bias</div>
+      </div>
+      <div class="hero__proof-stat">
+        <div class="hero__proof-num">61%</div>
+        <div class="hero__proof-label">Test for accuracy ... meaning<br>39% do not</div>
+      </div>
+      <div class="hero__proof-stat hero__proof-stat--alert">
+        <div class="hero__proof-num">100,000+</div>
+        <div class="hero__proof-label">Patients impacted by a single AI workflow</div>
+        <div class="hero__proof-alert-line">Millions in liability exposure</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================
+     WHO THIS IS FOR
+     ============================================ -->
+<section class="who">
+  <div class="wrap">
+    <p class="who__label">For Health System Executives</p>
+    <div class="who__inner">
+      <div class="who__item">
+        <div class="who__item-icon">
+          <svg width="32" height="32" viewBox="0 0 28 28" fill="none">
+            <rect x="5" y="5" width="18" height="18" rx="1.5" stroke="var(--midnight)" stroke-width="1.5"/>
+            <path d="M5 11h18M5 17h18" stroke="var(--midnight)" stroke-width="1.5"/>
+            <circle cx="9" cy="8" r=".9" fill="var(--midnight)"/>
+            <circle cx="9" cy="14" r=".9" fill="var(--midnight)"/>
+            <circle cx="9" cy="20" r=".9" fill="var(--midnight)"/>
+          </svg>
+        </div>
+        <div class="who__item-label">CIO</div>
+        <div class="who__item-sub">Health Systems &middot; AMCs &middot; Regional Networks</div>
+      </div>
+      <div class="who__item">
+        <div class="who__item-icon">
+          <svg width="32" height="32" viewBox="0 0 28 28" fill="none">
+            <circle cx="6" cy="7" r="2.5" stroke="var(--midnight)" stroke-width="1.5"/>
+            <circle cx="22" cy="7" r="2.5" stroke="var(--midnight)" stroke-width="1.5"/>
+            <circle cx="14" cy="14" r="2.5" stroke="var(--midnight)" stroke-width="1.5"/>
+            <circle cx="6" cy="21" r="2.5" stroke="var(--midnight)" stroke-width="1.5"/>
+            <circle cx="22" cy="21" r="2.5" stroke="var(--midnight)" stroke-width="1.5"/>
+            <path d="M8 8.5L12 13M20 8.5L16 13M12 15L8 19.5M16 15L20 19.5" stroke="var(--midnight)" stroke-width="1.5"/>
+          </svg>
+        </div>
+        <div class="who__item-label">Chief Digital Officer</div>
+        <div class="who__item-sub">Health Systems &middot; AMCs &middot; Regional Networks</div>
+      </div>
+      <div class="who__item">
+        <div class="who__item-icon">
+          <svg width="32" height="32" viewBox="0 0 28 28" fill="none">
+            <path d="M14 4a6 6 0 0 0-3.5 10.85V17h7v-2.15A6 6 0 0 0 14 4z" stroke="var(--midnight)" stroke-width="1.5" stroke-linejoin="round"/>
+            <path d="M11 20h6M12 23h4" stroke="var(--midnight)" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="who__item-label">Chief Innovation Officer</div>
+        <div class="who__item-sub">Health Systems &middot; AMCs &middot; Regional Networks</div>
+      </div>
+      <div class="who__item">
+        <div class="who__item-icon">
+          <svg width="32" height="32" viewBox="0 0 28 28" fill="none">
+            <rect x="4" y="6" width="20" height="16" rx="2" stroke="var(--midnight)" stroke-width="1.5"/>
+            <path d="M14 10v8M10 14h8" stroke="var(--midnight)" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="who__item-label">Chief Medical Officer</div>
+        <div class="who__item-sub">Quality &middot; Patient Safety &middot; Clinical</div>
+      </div>
+      <div class="who__item">
+        <div class="who__item-icon">
+          <svg width="32" height="32" viewBox="0 0 28 28" fill="none">
+            <path d="M14 4l-8 3v6c0 5 4 9 8 11 4-2 8-6 8-11V7l-8-3z" stroke="var(--midnight)" stroke-width="1.5" stroke-linejoin="round"/>
+            <path d="M10 13l3 3 5-6" stroke="var(--midnight)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="who__item-label">Safety, Risk &amp; Compliance</div>
+        <div class="who__item-sub">Health Systems &middot; AMCs &middot; Regional Networks</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================
+     CLIENT LOGO TICKER
+     ============================================ -->
+<section class="clients">
+  <p class="clients__trust">Trusted by <strong><span class="clients__trust-num">7</span> of the world&rsquo;s 10 leading health organizations</strong></p>
+</section>
+
+<!-- ============================================
+     STATS
+     ============================================ -->
+<section class="stats">
+  <div class="wrap">
+    <div class="stats__grid">
+      <div class="stats__item">
+        <div class="stats__num">10<span>+</span></div>
+        <div class="stats__label">Years serving leading health systems</div>
+      </div>
+      <div class="stats__item">
+        <div class="stats__num">145</div>
+        <div class="stats__label">Question AI evaluation framework</div>
+      </div>
+      <div class="stats__item">
+        <div class="stats__num">5</div>
+        <div class="stats__label">Pillars of AI Adoption methodology</div>
+      </div>
+      <div class="stats__item">
+        <div class="stats__num">20<span>+</span></div>
+        <div class="stats__label">Years of patient safety leadership</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================
+     THE PROBLEM
+     ============================================ -->
+<section class="problem" id="problem">
+  <div class="wrap">
+    <div class="eyebrow eyebrow--light">The Reality</div>
+    <h2 class="section-hed section-hed--light">
+      AI is everywhere in your stack.<br><em>And you can&rsquo;t see all of it.</em>
+    </h2>
+    <p class="section-sub section-sub--light" style="margin-bottom:0">
+      Epic flipped on three new features last week. Your radiologist wants a fourth tool. Microsoft is asking about your Copilot rollout. Your board wants ROI on the AI you&rsquo;ve already bought. And you&rsquo;re the phone call when something breaks.
+    </p>
+    <div class="problem__grid">
+      <div class="problem__card">
+        <div class="problem__card-num">Tsunami 01</div>
+        <h3>Vendors Flip AI On Without Asking</h3>
+        <p>Epic. Workday. Your scheduling tool. Your ERP. Features ship in updates you already approved. You didn&rsquo;t buy &ldquo;AI.&rdquo; It arrived inside things you already own.</p>
+      </div>
+      <div class="problem__card">
+        <div class="problem__card-num">Tsunami 02</div>
+        <h3>Your AI Inventory Doesn&rsquo;t Match Reality</h3>
+        <p>Claude in legal. Copilot in admin. ChatGPT Enterprise in some pocket of the org. Plus the clinical point solutions. Nobody has a single list. Nobody knows what&rsquo;s actively running.</p>
+      </div>
+      <div class="problem__card">
+        <div class="problem__card-num">Tsunami 03</div>
+        <h3>The 3 AM Call Is Yours</h3>
+        <p>When something breaks, the page hits the CIO, not the committee. Outcomes live with clinicians. Compliance lives with the safety officer. Uptime, reliability, and the explanation to the board live with you.</p>
+      </div>
+      <div class="problem__card">
+        <div class="problem__card-num">Tsunami 04</div>
+        <h3>Your Clinicians Are Buying AI Without You</h3>
+        <p>Your radiologist gets taken out to golf and comes back wanting a new AI tool. Your residents want to let it rip. Your administrators want Copilot. Every department brings a different ask. You broker them all.</p>
+      </div>
+      <div class="problem__card">
+        <div class="problem__card-num">Tsunami 05</div>
+        <h3>Your Board Wants ROI You Can&rsquo;t Yet Produce</h3>
+        <p>You&rsquo;re spending millions on AI tools and models. The board wants the story. Most teams stop at &ldquo;the tool ran X times.&rdquo; The climb up to throughput, diagnoses, and outcomes ... that ladder is where the board lives. We help you climb it.</p>
+      </div>
+      <div class="problem__card">
+        <div class="problem__card-num">The Result</div>
+        <h3>You&rsquo;re In Every Maturity Lane At Once</h3>
+        <p>Board-ready governance in your clinical AI. Wild West in your Copilot rollout. Solid on your Epic core. No idea what flipped on yesterday. The maturity scale is dead. The work is gap-by-gap, lane-by-lane.</p>
+      </div>
+    </div>
+    <div style="text-align:center; margin-top:48px;">
+      <a class="btn btn--teal btn--arrow" href="#cta">Book a Consultation</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================
+     WHY IT MATTERS - Safety & Reliability
+     ============================================ -->
+<section class="matters" id="safety">
+  <div class="wrap">
+    <div class="eyebrow">Why Safety Matters</div>
+    <h2 class="section-hed">
+      In healthcare, &ldquo;safe&rdquo; means two things.<br><em>Safe now. And safe over time.</em>
+    </h2>
+    <p class="section-sub">
+      Anyone can move fast. In healthcare, speed without safety is a headline, and safety that doesn&rsquo;t hold is a false promise. Safe and reliable AI adoption is the line between AI that protects your patients and AI that becomes your next class action.
+    </p>
+    <div class="matters__grid">
+      <div class="matters__col">
+        <div class="matters__label">Safety</div>
+        <h3>Safe now</h3>
+        <p>In healthcare, an AI error isn&rsquo;t a typo. It&rsquo;s a patient. And because AI scales, one flawed decision doesn&rsquo;t harm one patient ... it reaches thousands at once. Safety is the floor you never move below, no matter how fast you go.</p>
+      </div>
+      <div class="matters__col">
+        <div class="matters__label">Reliability</div>
+        <h3>Safe over time</h3>
+        <p>Safe today isn&rsquo;t safe forever. AI models drift as the data shifts beneath them. A tool that passed review in January can quietly go wrong by June. Reliability is safety that holds ... monitored and maintained, never assumed.</p>
+      </div>
+    </div>
+    <div class="matters__evidence">
+      <p class="matters__evidence-lead">This isn&rsquo;t theoretical. The cost of unsafe AI is already on the docket:</p>
+      <ul class="matters__evidence-list">
+        <li><strong>Recorded without consent.</strong> Patients are suing California health systems over an ambient AI scribe that recorded their visits without consent, under the state&rsquo;s Invasion of Privacy Act and the federal Wiretap Act. <span class="cite">Class actions vs. Sutter, MemorialCare &amp; Sharp HealthCare, 2026 (the Abridge scribe).</span></li>
+        <li><strong>Care denied by algorithm.</strong> A major insurer faces a class action alleging it used AI to deny Medicare Advantage patients post-acute care, with roughly 90% of appealed denials later overturned. <span class="cite">Estate of Lokken v. UnitedHealth (nH Predict).</span></li>
+        <li><strong>The law caught up.</strong> California now requires AI patient communications to disclose the AI (AB 3030) and bars health plans from letting AI deny care on medical necessity (SB 1120). <span class="cite">Both effective Jan 1, 2025.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================
+     JOINT COMMISSION CERTIFICATION - the new standard
+     ============================================ -->
+<section class="jccert" id="certification">
+  <div class="wrap">
+    <div class="eyebrow eyebrow--light">New for 2026</div>
+    <h2 class="section-hed section-hed--light">
+      Responsible AI now has a<br><em>Joint Commission certification.</em>
+    </h2>
+    <p class="section-sub section-sub--light">
+      The Joint Commission&rsquo;s Responsible Use of AI in Health Care (RUAIH) certification is the first recognized, third-party standard for governing AI across its full lifecycle. It will be on the agenda of every health system board. Our AI Assurance Framework is built to get you ready, and keep you there.
+    </p>
+    <div class="jccert__map">
+      <div class="jccert__item"><span class="jccert__num">01</span><div><h4>Governance</h4><p>Board-level oversight and a standing AI committee. Our Management &amp; Structure pillar.</p></div></div>
+      <div class="jccert__item"><span class="jccert__num">02</span><div><h4>Effective Data Management</h4><p>Secure data, privacy, and cybersecurity behind every model. Our Technology pillar.</p></div></div>
+      <div class="jccert__item"><span class="jccert__num">03</span><div><h4>Risk &amp; Bias Reduction</h4><p>Clinical-risk and bias controls at every point a tool meets a patient. Our Compliance &amp; Clinical Risk pillar.</p></div></div>
+      <div class="jccert__item"><span class="jccert__num">04</span><div><h4>Monitoring &amp; Validation</h4><p>Live monitoring across the lifecycle, so drift is caught before a patient is. Built into every engagement.</p></div></div>
+      <div class="jccert__item"><span class="jccert__num">05</span><div><h4>Transparency, Education &amp; Training</h4><p>Patient transparency and clinician training that sticks. Our People pillar.</p></div></div>
+    </div>
+    <p class="jccert__foot">Five domains the Joint Commission scores. Five pillars we already build to. Plus the board-ready ROI the certification doesn&rsquo;t even ask for.</p>
+    <div class="jccert__cta"><a class="btn btn--teal btn--arrow" href="/ai-readiness-scorecard.html" target="_blank" rel="noopener">Assess Your Readiness</a></div>
+  </div>
+</section>
+
+<!-- ============================================
+     THE SHIFT - Narrative Spine
+     ============================================ -->
+<section class="compare" id="compare">
+  <div class="wrap">
+    <div class="eyebrow">Why Change</div>
+    <h2 class="section-hed">
+      The playbook that built your reliability<br><em>wasn&rsquo;t built for AI.</em>
+    </h2>
+    <p class="section-sub">
+      Your protocols, reviews, and frameworks worked because the systems they governed behaved predictably. AI is probabilistic. It learns, it drifts, and it scales one decision across every patient at once. Same discipline, new playbook.
+    </p>
+    <p class="section-sub" style="font-size:18px; margin-top:24px; margin-bottom:32px; color:var(--midnight); font-weight:600;">
+      Win Condition: <em>Move Fast AND Safe</em>
+    </p>
+    <table class="compare__table">
+      <thead>
+        <tr>
+          <th class="dim-h">What&rsquo;s Most Important</th>
+          <th class="old-h">
+            <span class="compare__th-label">Before AI</span>
+            <span class="compare__th-name">Yesterday&rsquo;s Digital Playbook</span>
+          </th>
+          <th class="new-h">
+            <span class="compare__th-label compare__th-label--new">Built for AI</span>
+            <span class="compare__th-name compare__th-name--new">Today&rsquo;s AI Playbook</span>
+          </th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="dim-c"><span class="dim-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg></span>Risk Visibility</td>
+          <td class="old-c">Lagging</td>
+          <td class="new-c">Real-time</td>
+        </tr>
+        <tr>
+          <td class="dim-c"><span class="dim-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M9 21H3v-6"/><path d="M21 3l-7 7"/><path d="M3 21l7-7"/></svg></span>Risk Scale</td>
+          <td class="old-c">Per patient</td>
+          <td class="new-c">System-wide</td>
+        </tr>
+        <tr>
+          <td class="dim-c"><span class="dim-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="6" y1="3" x2="6" y2="15"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></svg></span>Decision Logic</td>
+          <td class="old-c">Predictable</td>
+          <td class="new-c">Probabilistic</td>
+        </tr>
+        <tr>
+          <td class="dim-c"><span class="dim-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/></svg></span>Feedback</td>
+          <td class="old-c">Periodic</td>
+          <td class="new-c">Continuous</td>
+        </tr>
+        <tr>
+          <td class="dim-c"><span class="dim-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v5c0 5-3.5 8-8 10-4.5-2-8-5-8-10V6z"/><path d="M9 12l2 2 4-4"/></svg></span>Oversight</td>
+          <td class="old-c">Committee</td>
+          <td class="new-c">Embedded</td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="section-sub" style="font-size:15px; margin-top:28px; font-style:italic; color:var(--muted);">
+      Today&rsquo;s AI playbook doesn&rsquo;t replace what you built. It extends it.
+    </p>
+    <div style="text-align:center; margin-top:36px;">
+      <a class="btn btn--teal btn--arrow" href="/ai-readiness-scorecard.html" target="_blank" rel="noopener">Get Your AI Maturity Score</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================
+     SERVICES - 7 Cards with Learn More
+     ============================================ -->
+<section class="services" id="services">
+  <div class="wrap">
+    <div class="eyebrow">Our Services</div>
+    <h2 class="section-hed">
+      We partner with you to get you where you need to be.<br><em>We don&rsquo;t drop a deck and wish you luck.</em>
+    </h2>
+    <p class="section-sub">
+      Five service lines that bring you actionable clarity, board-ready ROI, and patterns from health systems already deploying AI. Operationalized with you, not handed off. Built from 20+ years of patient safety work at leading health systems, academic medical centers, and federal health organizations.
+    </p>
+    <div class="services__grid">
+
+      <div class="services__card">
+        <div class="services__card-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/><path d="M8 11h6M11 8v6"/></svg></div>
+        <h3>Integrated Risk and Safety Data Analysis</h3>
+        <p>We analyze the specific intersection points where technology and workflow can fail between physician and patient. The detailed methodology behind our patient safety work at leading health systems and the Harvard teaching institutions, now applied to AI-driven clinical workflows.</p>
+        <div class="services__card-outcome">Outcome: A defensible view of where AI introduces risk to clinical care.</div>
+        <a class="btn btn--outline-dark btn--sm" href="#">Learn More &rarr;</a>
+      </div>
+
+      <div class="services__card">
+        <div class="services__card-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L3 7v2h18V7L12 2z"/><rect x="4" y="9" width="3" height="9"/><rect x="10.5" y="9" width="3" height="9"/><rect x="17" y="9" width="3" height="9"/><path d="M2 18h20v2H2z"/></svg></div>
+        <h3>Guided Risk and Safety Program (GraSP)</h3>
+        <p>A curated library of proven, compliant paths to meet CMS SAFER standards. Multiple ways to get to the right answer, so we can match the right approach to your health system&rsquo;s reality, instead of forcing one rigid template on every org.</p>
+        <div class="services__card-outcome">Outcome: Compliance you can actually achieve, not theory you can&rsquo;t.</div>
+        <a class="btn btn--outline-dark btn--sm" href="#">Learn More &rarr;</a>
+      </div>
+
+      <div class="services__card">
+        <div class="services__card-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M9 15l2 2 4-4"/></svg></div>
+        <h3>SAFER Guides Knowledge Platform</h3>
+        <p>A platform that operationalizes CMS SAFER Guides for EHR safety and AI use. Tactical assessment questions at every infliction point, captured responses, scored outcomes. Licensable for content, or used directly for your CMS attestation.</p>
+        <div class="services__card-outcome">Outcome: Regulatory compliance with a working tool, not just policy.</div>
+        <a class="btn btn--outline-dark btn--sm" href="#">Learn More &rarr;</a>
+      </div>
+
+      <div class="services__card">
+        <div class="services__card-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 16l4-4 4 4 5-5"/><path d="M16 11h4v4"/></svg></div>
+        <h3>AI Adoption Framework</h3>
+        <p>Our 5-pillar framework (Management Structure, Technology, Financial, Compliance + Clinical Risk, People) deployed across the full AI life cycle: intake, testing, scaling, monitoring, validation. Not a broad catch-all governance category, the stratified way to actually implement, manage, and monitor.</p>
+        <div class="services__card-outcome">Outcome: AI adoption you can defend at every phase, from board approval to bedside.</div>
+        <a class="btn btn--outline-dark btn--sm" href="#">Learn More &rarr;</a>
+      </div>
+
+      <div class="services__card">
+        <div class="services__card-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/><path d="M7 10l3 3 5-5"/></svg></div>
+        <h3>AI Workflow Optimization</h3>
+        <p>We roll up our sleeves with your clinical teams to redesign AI-touched workflows. Where AI helps, where it doesn&rsquo;t, where humans verify, where feedback loops close. The operational layer most consultants skip because it&rsquo;s the hard part.</p>
+        <div class="services__card-outcome">Outcome: Workflows where AI actually streamlines care, instead of adding cleanup work.</div>
+        <a class="btn btn--outline-dark btn--sm" href="#">Learn More &rarr;</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============================================
+     THREE-STEP PLAN
+     ============================================ -->
+<section class="plan">
+  <div class="wrap">
+    <div class="eyebrow eyebrow--light">Your Path Forward</div>
+    <h2 class="section-hed section-hed--light">
+      Three steps from where you are<br>to <em>your next AI move.</em>
+    </h2>
+    <p class="section-sub section-sub--light">
+      You don&rsquo;t need an AI overhaul. You need your next AI move. Here&rsquo;s the path every health system follows.
+    </p>
+    <div class="plan__grid">
+      <div class="plan__step">
+        <div class="plan__num">1</div>
+        <span class="plan__connector">&rarr;</span>
+        <div class="plan__name">Top Pains</div>
+        <p class="plan__desc">We identify your top 3 AI decisions on the table right now. Vendor pressure, board questions, EHR features, Copilot rollout ... whichever 3 are keeping you up. We map them against what peer health systems have already solved.</p>
+        <div class="plan__outcome">You receive: Top 3 pain map + peer-system parallels</div>
+      </div>
+      <div class="plan__step">
+        <div class="plan__num">2</div>
+        <span class="plan__connector">&rarr;</span>
+        <div class="plan__name">Next Moves</div>
+        <p class="plan__desc">We deliver a 90-day plan with peer-tested moves matched to your top 3. Board-ready. Sequenced by what gets you out of discussion mode fastest.</p>
+        <div class="plan__outcome">You receive: 90-day sequenced plan + board materials</div>
+      </div>
+      <div class="plan__step">
+        <div class="plan__num">3</div>
+        <div class="plan__name">Real Progress</div>
+        <p class="plan__desc">We work alongside your team to apply the peer moves. Live governance, ROI up the ladder, vendor coordination, board updates. Your AI moving fast ... and safe for every patient.</p>
+        <div class="plan__outcome">You receive: Safe, rapid AI live + board-ready ROI</div>
+      </div>
+    </div>
+    <div style="text-align:center; margin-top:48px;">
+      <a class="btn btn--teal btn--arrow" href="#cta">Book a Consultation</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================
+     PULL QUOTE - breaker between Plan and Pillars
+     ============================================ -->
+<section class="pullquote">
+  <div class="wrap">
+    <p class="pullquote__text">Assurance is earned in motion. <em>One proven move at a time.</em></p>
+    <p class="pullquote__attr">EisnerAmper Digital Health</p>
+  </div>
+</section>
+
+<!-- ============================================
+     FIVE PILLARS FRAMEWORK
+     ============================================ -->
+<section class="pillars" id="framework">
+  <div class="wrap">
+    <div class="eyebrow eyebrow--light">Our Methodology</div>
+    <h2 class="section-hed section-hed--light">
+      Five Pillars. Three Phases.<br><em>One framework.</em>
+    </h2>
+    <p class="section-sub section-sub--light">
+      Every engagement is structured around our proven AI adoption methodology ... ensuring governance covers your entire organization, not just IT.
+    </p>
+    <div class="pillars__grid">
+      <div class="pillar">
+        <div class="pillar__icon"><svg viewBox="0 0 24 24"><path d="M3 21h18M4 21V10l8-6 8 6v11M9 21v-6h6v6"/></svg></div>
+        <div class="pillar__name">Management &amp; Structure</div>
+        <div class="pillar__desc">Board governance, AI committee formation, executive oversight</div>
+      </div>
+      <div class="pillar">
+        <div class="pillar__icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></div>
+        <div class="pillar__name">Technology</div>
+        <div class="pillar__desc">AI inventory, EHR integration, vendor assessment, safety controls</div>
+      </div>
+      <div class="pillar">
+        <div class="pillar__icon"><svg viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div>
+        <div class="pillar__name">Financial</div>
+        <div class="pillar__desc">ROI framework, investment mapping, cost-benefit tracking</div>
+      </div>
+      <div class="pillar">
+        <div class="pillar__icon"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+        <div class="pillar__name">Compliance &amp; Clinical Risk</div>
+        <div class="pillar__desc">Regulatory readiness, med-mal protocols, audit trails</div>
+      </div>
+      <div class="pillar">
+        <div class="pillar__icon"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+        <div class="pillar__name">People</div>
+        <div class="pillar__desc">Stakeholder alignment, clinician training, change management</div>
+      </div>
+    </div>
+    <div class="pillars__phases">
+      <div class="phase">
+        <div class="phase__name">Phase 1: Readiness &amp; Evaluation</div>
+        <div class="phase__sub">Pre-Deployment</div>
+      </div>
+      <div class="phase">
+        <div class="phase__name">Phase 2: Testing &amp; Usage</div>
+        <div class="phase__sub">Deployment</div>
+      </div>
+      <div class="phase">
+        <div class="phase__name">Phase 3: Monitoring &amp; Validation</div>
+        <div class="phase__sub">Post-Deployment</div>
+      </div>
+    </div>
+    <div style="text-align:center; margin-top:48px;">
+      <a class="btn btn--teal btn--arrow" href="#cta">Book a Consultation</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================
+     CASE STUDY / SOCIAL PROOF
+     ============================================ -->
+<section class="case-study" id="proof">
+  <div class="wrap">
+    <div class="case-study__inner">
+      <div>
+        <div class="eyebrow">Proven at Mount Sinai</div>
+        <h2 class="section-hed" style="max-width:480px">
+          Real governance.<br><em>Real results.</em>
+        </h2>
+        <p class="case-study__quote">
+          "Their expertise, responsiveness, and commitment to quality were instrumental in creating a process that aligns with best practices in AI governance and compliance."
+        </p>
+        <p class="case-study__attr">
+          Tom Gillette <span>- CIO, Mount Sinai Medical Center</span>
+        </p>
+      </div>
+      <div class="case-study__stats">
+        <div class="case-study__stat">
+          <div class="case-study__stat-num">145</div>
+          <div class="case-study__stat-label">Question evaluation framework across 10 categories</div>
+        </div>
+        <div class="case-study__stat">
+          <div class="case-study__stat-num">7</div>
+          <div class="case-study__stat-label">Foundational assessment components</div>
+        </div>
+        <div class="case-study__stat">
+          <div class="case-study__stat-num">10+</div>
+          <div class="case-study__stat-label">Years serving the largest U.S. health systems</div>
+        </div>
+        <div class="case-study__stat">
+          <div class="case-study__stat-num">$30K</div>
+          <div class="case-study__stat-label">Starting engagement &rarr; expanded to $240K+ and growing</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================
+     COST OF INACTION
+     ============================================ -->
+<section class="inaction">
+  <div class="wrap">
+    <div class="eyebrow eyebrow--light">The Cost of Standing Still</div>
+    <h2 class="section-hed section-hed--light">
+      What happens to the AI<br><em>you&rsquo;re not watching?</em>
+    </h2>
+    <p class="section-sub section-sub--light">
+      Every month the AI you can&rsquo;t see keeps running, the gap between what&rsquo;s deployed and what&rsquo;s governed grows. Your committee meets quarterly. The vendors ship weekly.
+    </p>
+    <div class="inaction__grid">
+      <div class="inaction__card">
+        <h3>The Backlog Grows</h3>
+        <p>Every vendor demo, every flipped feature, every department&rsquo;s ask waits on you. Without a playbook to run them through, the pile grows faster than you can clear it.</p>
+      </div>
+      <div class="inaction__card">
+        <h3>You Stay Reactive</h3>
+        <p>With no plan, every AI decision is a fire drill. You answer for tools after they&rsquo;re live, not before. The cost isn&rsquo;t one incident. It&rsquo;s never getting ahead.</p>
+      </div>
+      <div class="inaction__card">
+        <h3>Board Blindness</h3>
+        <p>Your board is asking about AI. Can you tell them exactly what&rsquo;s running, what it risks, and what it returns? Or just that you &ldquo;invested in technology&rdquo;?</p>
+      </div>
+      <div class="inaction__card">
+        <h3>Shadow AI Spreads</h3>
+        <p>When governance lags, clinicians route around it. They adopt tools you haven&rsquo;t vetted, on systems you don&rsquo;t control. The safety exposure grows, and the shadow AI you&rsquo;ll answer for later grows with it.</p>
+      </div>
+      <div class="inaction__card">
+        <h3>Unproven ROI</h3>
+        <p>Millions spent on AI with no way to climb from tool-level metrics to board-level outcomes. The CFO sees cost. The board sees risk. Nobody sees performance.</p>
+      </div>
+      <div class="inaction__card">
+        <h3>Competitive Erosion</h3>
+        <p>The health systems that adopt AI safely and govern it well will attract talent, patients, and partnerships. The ones that stall will explain why, to a board that already knows peers moved first.</p>
+      </div>
+    </div>
+    <div style="text-align:center; margin-top:48px;">
+      <a class="btn btn--teal btn--arrow" href="#cta">Book a Consultation</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================
+     AUTHORITY STRIP - breaker between Inaction and Final CTA
+     ============================================ -->
+<section class="authority">
+  <div class="wrap">
+    <p class="authority__label">Trusted by leaders in patient safety</p>
+    <div class="authority__logos">
+      <span class="authority__logo">National Health Systems</span>
+      <span class="authority__logo">Academic Medical Centers</span>
+      <span class="authority__logo">Federal Health</span>
+      <span class="authority__logo">Retail Pharmacy</span>
+      <span class="authority__logo">Children&rsquo;s Hospitals</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================
+     FINAL CTA
+     ============================================ -->
+<section class="final-cta" id="cta">
+  <div class="wrap">
+    <div class="eyebrow eyebrow--light">Get Started</div>
+    <h2 class="final-cta__hed">
+      Run today&rsquo;s AI on a playbook built for it.
+    </h2>
+    <p class="final-cta__sub">
+      Start with an AI Adoption Maturity Assessment. In weeks, you will know exactly what AI is running in your organization, and have a clear path to safe and rapid AI adoption.
+    </p>
+    <p class="final-cta__tagline">Safe, rapid AI adoption ... one move at a time.</p>
+    <div class="final-cta__btns">
+      <a class="btn btn--teal btn--arrow" href="REPLACE_WITH_SALESSPARX_BOOKING_URL" target="_blank" rel="noopener">Book a Consultation</a>
+      <a class="btn btn--outline" href="/ai-readiness-scorecard.html" target="_blank" rel="noopener">Get Your AI Maturity Score</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================
+     FOOTER
+     ============================================ -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__inner">
+      <div class="footer__left">
+        &copy; 2026 EisnerAmper LLP. All rights reserved. Spec concept by SalesSparx.
+      </div>
+      <div class="footer__right">
+        <a href="https://www.eisneramper.com">eisneramper.com</a>
+        <a href="#">Privacy</a>
+        <a href="#">Contact</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
